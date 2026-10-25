@@ -3,17 +3,6 @@
     padding-bottom: 4rem;
     display: flex;
     flex-direction: column;
-    background:
-        radial-gradient(circle at top left, rgba(47, 143, 211, 0.12), transparent 28%),
-        radial-gradient(circle at top right, rgba(246, 238, 221, 0.06), transparent 24%),
-        var(--background);
-}
-
-[data-theme="light"] .blog-shell {
-    background:
-        radial-gradient(circle at top left, rgba(36, 88, 219, 0.12), transparent 28%),
-        radial-gradient(circle at top right, rgba(255, 248, 236, 0.55), transparent 24%),
-        var(--background);
 }
 
 .blog-page {

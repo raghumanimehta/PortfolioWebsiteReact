@@ -1,8 +1,9 @@
 :root {
     --intro-h1-size: 2.5rem;
     --navbar-offset: 76px;
-    --background: #080A0D;
+    --background: #181C22;
     --card: #12161B;
+    --navbar-background: rgba(24, 29, 35, 0.86);
     --text: #F6EEDD;
     --muted: #C7BDAE;
     --accent: #2F8FD3;
@@ -19,6 +20,7 @@
 [data-theme="light"] {
     --background: #fbf3e4;
     --card: #fff8ec;
+    --navbar-background: rgba(235, 226, 211, 0.86);
     --text: #16181d;
     --muted: #6b6256;
     --accent: #2458db;

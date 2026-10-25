@@ -19,9 +19,7 @@
     padding: 1rem 1.25rem;
     border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
     border-radius: 20px;
-    background:
-        linear-gradient(135deg, rgba(47, 143, 211, 0.12), transparent 45%),
-        rgba(8, 10, 13, 0.72);
+    background: var(--navbar-background);
     box-shadow: var(--shadow);
     display: flex;
     align-items: center;
@@ -33,12 +31,6 @@
 .navbar.scrolled .navbar-container {
     padding-top: 0.85rem;
     padding-bottom: 0.85rem;
-}
-
-[data-theme="light"] .navbar-container {
-    background:
-        linear-gradient(135deg, rgba(36, 88, 219, 0.1), transparent 45%),
-        rgba(255, 248, 236, 0.88);
 }
 
 .navbar-top-row {
