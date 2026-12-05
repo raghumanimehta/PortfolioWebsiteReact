@@ -1,7 +1,7 @@
-.focus-section.content-section {
+.focus-section {
     background: var(--subtle);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 1.35rem 1.5rem 1.65rem;
 }
 

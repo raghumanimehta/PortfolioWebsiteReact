@@ -1,7 +1,6 @@
 import React, { useCallback, useRef, useState, useEffect } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import "./styles/Navbar.css";
-import resume from "../assets/Mehta_Raghumani_resume_systems.pdf";
 
 const HOME_SCROLL_TARGET_KEY = "portfolio-home-scroll-target";
 
@@ -127,7 +126,6 @@ function Navbar() {
                         className="navbar-logo"
                     >
                         <span className="navbar-logo-name">Raghumani Mehta</span>
-                        <span className="logo-subtitle">Portfolio</span>
                     </button>
                     <div className="mobile-nav-controls">
                         <button
@@ -161,15 +159,13 @@ function Navbar() {
                         </li>
                     ))}
                     <li className="nav-item resume-nav-item">
-                        <a
-                            href={resume}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="nav-link resume-link"
+                        <NavLink
+                            to="/resume"
+                            className={({ isActive }) => `nav-link resume-link${isActive ? " active" : ""}`}
                             onClick={() => setMenuOpen(false)}
                         >
                             Resume
-                        </a>
+                        </NavLink>
                     </li>
                     <li className="nav-item">
                         <NavLink

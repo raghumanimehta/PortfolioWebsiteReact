@@ -42,8 +42,7 @@
 
 .navbar-logo {
     display: inline-flex;
-    flex-direction: column;
-    gap: 0.15rem;
+    align-items: center;
     background: none;
     border: none;
     cursor: pointer;
@@ -54,15 +53,9 @@
 
 .navbar-logo-name {
     color: var(--ink);
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    letter-spacing: 0.02em;
-}
-
-.logo-subtitle {
-    color: var(--muted);
-    font-size: 0.9rem;
-    font-weight: 400;
+    letter-spacing: -0.01em;
 }
 
 .mobile-nav-controls {
@@ -168,10 +161,6 @@
     .theme-toggle {
         min-height: 2.35rem;
         padding: 0.55rem 0.8rem;
-    }
-
-    .resume-nav-item {
-        display: none;
     }
 
     .desktop-theme-toggle {

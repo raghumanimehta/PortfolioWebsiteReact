@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import "./styles/Intro.css"
 import profilePic from '../../assets/profile-picture.jpg';
-import resume from '../../assets/Mehta_Raghumani_resume_systems.pdf';
 
 
 function Intro() {
@@ -46,12 +46,12 @@ function Intro() {
       <div className="intro" ref={introRef}>
         <p className="intro-eyebrow">Systems / Robotics / Networking</p>
         <h1 className="hero-name">Raghumani Mehta</h1>
-        <h2 className="hero-positioning">Building software that connects code to the physical world.</h2>
+        <h2 className="hero-positioning">Building reliable robotics, kernel, and networked systems.</h2>
         <p className="intro-summary">
-          Computer Science student at UBC, with a minor in Physics. Robotics Software Engineering Intern at <a href="https://www.redrabbitrobotics.ai/" target="_blank" rel="noopener noreferrer">Red Rabbit Robotics</a> and Software Lead at <a href="https://ubcsailbot.org/" target="_blank" rel="noopener noreferrer">UBC Sailbot</a>.
+          Computer Science student at UBC with a minor in Physics. Software Lead at <a href="https://ubcsailbot.org/" target="_blank" rel="noopener noreferrer">UBC Sailbot</a>, most recently a Robotics Software Engineer Co-op at <a href="https://www.redrabbitrobotics.ai/" target="_blank" rel="noopener noreferrer">Red Rabbit Robotics</a> and Undergraduate Research Assistant at <a href="https://systopia.cs.ubc.ca/" target="_blank" rel="noopener noreferrer">UBC Systopia Lab</a>.
         </p>
         <div className="hero-actions" aria-label="Primary links">
-          <a href={resume} className="primary-link" target="_blank" rel="noopener noreferrer">View Resume</a>
+          <Link to="/resume" className="primary-link">View Resume</Link>
           <a href="#/?section=projects" className="secondary-link" onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();

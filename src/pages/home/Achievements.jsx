@@ -4,10 +4,10 @@ import certificate from "../../assets/acm-sosp-2026-src-certificate.pdf";
 
 const achievements = [
   {
-    title: "Selected Presenter — ACM Student Research Competition (SOSP 2026)",
+    title: "ACM Student Research Competition Selection (SOSP 2026)",
     organization: "Association for Computing Machinery (ACM)",
     date: "Sept 2026",
-    description: 'Selected to present “Flexible ORAM-based Mitigation Against Controlled-Channel Attacks” at the ACM Student Research Competition, held in conjunction with SOSP 2026 in Prague, Czech Republic. Received an ACM Certificate of Recognition.',
+    description: 'Selected from a competitive pool and invited to present "Flexible ORAM-based Mitigation Against Controlled-Channel Attacks" at the ACM Student Research Competition, held in conjunction with SOSP 2026 in Prague. Received an ACM Certificate of Recognition.',
     links: [
       { label: "Certificate of Recognition", url: certificate },
       { label: "Competition", url: "https://sigops.org/s/conferences/sosp/2026/src.html" }
@@ -34,7 +34,7 @@ const achievements = [
 export default function Achievements() {
   return (
     <section className="content-section">
-      <h2><span className="highlight">Achievements</span></h2>
+      <h2>Achievements</h2>
       <div className="content-list">
         {achievements.map((achievement) => (
           <article key={achievement.title} className="experience-item experience-card">

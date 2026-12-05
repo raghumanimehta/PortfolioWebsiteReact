@@ -58,99 +58,85 @@
 
 .project-card-body ul {
     margin: 0;
-    padding-left: 1.25rem;
+    padding-left: 0;
     list-style: none;
 }
 
 .project-card-body li {
-    margin-bottom: 0.45rem;
+    position: relative;
+    padding-left: 1.05rem;
+    margin-bottom: 0.5rem;
     color: var(--muted);
-    line-height: 1.6;
+    line-height: 1.65;
+}
+
+.project-card-body li:last-child {
+    margin-bottom: 0;
 }
 
 .project-card-body li::before {
-    content: '>';
-    margin-right: 0.5rem;
-    color: var(--accent);
+    content: "";
+    position: absolute;
+    left: 0.1rem;
+    top: 0.66em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--muted) 75%, var(--accent));
 }
 
 .project-focus-tag {
     display: inline-flex;
     align-items: center;
     align-self: flex-start;
-    margin: 0 0 0.45rem 0;
-    padding: 0.22rem 0.65rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
-    color: var(--accent);
-    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-    font-size: 0.8rem;
-    font-weight: 700;
-}
-
-.project-overview {
-    margin: 1.5rem 0;
-    padding: 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, transparent), transparent), var(--subtle);
-}
-
-.project-overview figcaption {
-    margin-bottom: 1rem;
+    margin: 0.2rem 0 0.45rem 0;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    background: var(--subtle);
     color: var(--muted);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+}
+
+.project-diagram-frame {
+    margin: 1.35rem 0;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--subtle);
+}
+
+.project-diagram-frame figcaption {
+    margin-bottom: 0.85rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
 }
 
-.project-flow {
-    display: flex;
-    gap: 1.75rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.project-diagram-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
-.project-card-body .project-flow li {
-    position: relative;
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 1rem;
-    margin: 0;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
-    font-size: 0.85rem;
+.project-diagram-svg {
+    display: block;
+    width: 100%;
+    min-width: 640px;
+    height: auto;
 }
 
-.project-card-body .project-flow li::before { content: none; }
-.project-flow li:not(:last-child)::after {
-    content: '→';
-    position: absolute;
-    right: -1.45rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--accent);
-    font-size: 1.15rem;
-}
-.project-flow strong { color: var(--ink); font-size: 1rem; }
-.project-step-number { color: var(--accent); font-weight: 700; margin-bottom: 0.4rem; }
-.project-flow-note { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin: 1rem 0 0; }
-
-@media (max-width: 640px) {
-    .project-flow { flex-direction: column; }
-    .project-flow li:not(:last-child)::after {
-        content: '↓';
-        right: auto;
-        left: 50%;
-        top: auto;
-        bottom: -1.65rem;
-        transform: translateX(-50%);
-    }
+.project-diagram-note {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.55;
+    margin: 0.8rem 0 0;
 }
 
 .project-footer {

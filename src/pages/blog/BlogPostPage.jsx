@@ -93,7 +93,6 @@ function BlogPostPage() {
                 <Link className="blog-back-link" to="/blog"><span aria-hidden="true">←</span> All writing</Link>
                 <article className="blog-post">
                     <header className="blog-post__header">
-                        <p className="blog-kicker">Article</p>
                         <h1>{metadata.title}</h1>
                         <p className="blog-post__lede">{metadata.excerpt}</p>
                         <div className="blog-post__meta">

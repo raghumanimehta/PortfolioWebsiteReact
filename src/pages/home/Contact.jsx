@@ -1,6 +1,6 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./styles/Contact.css";
-import resume from "../../assets/Mehta_Raghumani_resume_systems.pdf";
 
 const contactItems = [
   {
@@ -23,36 +23,37 @@ const contactItems = [
     value: "Vancouver, BC"
   },
   {
-    label: "Currently",
-    value: "Robotics Software Engineering Intern · Red Rabbit Robotics",
+    label: "Most Recent Co-op",
+    value: "Robotics Software Engineer Co-op · Red Rabbit Robotics",
     href: "https://www.redrabbitrobotics.ai/"
   }
 ];
 
 export default function Contact() {
   return (
-    <section className="contact-section content-section">
-      <div>
-        <div className="section-kicker">Contact</div>
-        <h2>Let&apos;s talk systems, robotics, backend, or networking roles.</h2>
+    <section className="content-section">
+      <div className="contact-section">
+        <div>
+          <h2>Get in touch.</h2>
+        </div>
+        <div className="contact-grid">
+          {contactItems.map((item) => (
+            <div key={item.label} className="contact-item">
+              <span>{item.label}</span>
+              {item.href ? (
+                <a href={item.href} target={item.href.startsWith("mailto:") ? undefined : "_blank"} rel={item.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}>
+                  {item.value}
+                </a>
+              ) : (
+                <strong>{item.value}</strong>
+              )}
+            </div>
+          ))}
+        </div>
+        <Link className="primary-link contact-resume" to="/resume">
+          View Resume
+        </Link>
       </div>
-      <div className="contact-grid">
-        {contactItems.map((item) => (
-          <div key={item.label} className="contact-item">
-            <span>{item.label}</span>
-            {item.href ? (
-              <a href={item.href} target={item.href.startsWith("mailto:") ? undefined : "_blank"} rel={item.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}>
-                {item.value}
-              </a>
-            ) : (
-              <strong>{item.value}</strong>
-            )}
-          </div>
-        ))}
-      </div>
-      <a className="primary-link contact-resume" href={resume} target="_blank" rel="noopener noreferrer">
-        View Resume
-      </a>
     </section>
   );
 }

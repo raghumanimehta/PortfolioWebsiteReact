@@ -5,58 +5,75 @@ import { TechTag } from "./TechTag.jsx";
 const experiences = [
   {
     labels: ["Work", "Co-op"],
-    title: "Robotics Software Engineering Intern",
+    title: "Robotics Software Engineer Co-op",
     organization: "Red Rabbit Robotics",
     organizationLink: "https://www.redrabbitrobotics.ai/",
     roleDetail: "Burnaby, BC · On-site",
-    duration: "Sept 2026 - Present",
-    tags: ["Robotics", "Computer Vision", "Motor Control", "Motion Planning", "CAN"],
+    duration: "Sept 2026 - Dec 2026",
+    tags: ["C++", "Python", "gRPC", "FastAPI", "PyTorch", "CI/CD"],
     bullets: [
-      "Work on robotics software problems spanning computer vision, motion planning, and controls.",
-      "Develop motor-control interfaces for gain tuning and motion planning, using cubic-spline interpolation to generate motion trajectories.",
-      "Debug CAN protocol and wiring issues to diagnose communication faults between software and motor hardware.",
-      "Evaluate component placement, stability, and fit through mount prototyping in Fusion and physical testing.",
-      "Design a closed-loop motor-cooling module that regulates cooler power using motor-temperature feedback."
+      "Engineered C++ and Python robotics software for a multithreaded manipulation system coordinating robot state across computer vision, operator controls, and camera-to-robot calibration over gRPC and FastAPI.",
+      "Architected a deterministic software harness and guardrails for computer-vision models, including task-based autonomous model switching, and trained a YOLO11 garment pick-point model in PyTorch with augmented in-house data.",
+      "Implemented robot control gateway components for waypoint execution, fault handling, and shutdown sequencing alongside lane-dependent arm approaches and state-transition edge-case handling.",
+      "Developed telemetry and logging for sensor data and motor actuations (torque, velocity, position error, and jerk) and streamlined motor gain-tuning workflows to support hardware debugging and calibration.",
+      "Migrated company repositories from Bitbucket to GitHub and established CI/CD pipelines and Linux developer workflows."
     ]
   },
   {
     labels: ["Research", "Co-op"],
-    title: "Undergraduate Research Assistant",
+    title: "Undergraduate Research Assistant Co-op",
     organization: "Systopia Lab, UBC",
     organizationLink: "https://systopia.cs.ubc.ca/",
-    duration: "2026",
-    tags: ["Systems Research", "Linux", "userfaultfd", "ORAM", "Cloud Security"],
+    roleDetail: "Vancouver, BC",
+    duration: "May 2026 - Aug 2026",
+    tags: ["C", "Linux", "userfaultfd", "Virtual Memory", "Cloud Security"],
     bullets: [
-      "Worked as a paid Undergraduate Research Assistant on confidential computing and memory access pattern leakage.",
-      "Explored Linux userfaultfd and user-level paging techniques for memory access pattern protection.",
-      "Selected to present Flexible ORAM-based Mitigation Against Controlled-Channel Attacks at the ACM Student Research Competition at SOSP 2026."
+      "Built a C framework to protect confidential virtual machines from memory access-pattern leakage caused by an untrusted hypervisor.",
+      "Implemented Linux userspace paging with userfaultfd, mmap, page-fault handling, and controlled remapping to obscure page-level access patterns.",
+      "Designed the paging path around page-fault and syscall overhead while accounting for dynamic linking and memory-layout constraints.",
+      "Evaluated the framework on Nginx, Redis, and SQLite to measure obfuscation and performance overhead, and authored system design and research documentation."
     ]
   },
   {
-    labels: ["Work"],
+    labels: ["Leadership"],
     title: "Software Lead",
     organization: "UBC Sailbot",
     organizationLink: "https://ubcsailbot.org/",
+    roleDetail: "Vancouver, BC",
     duration: "Feb 2025 - Present",
-    tags: ["Leadership", "Python", "ROS", "Navigation Algorithms"],
+    tags: ["ROS 2", "Python", "OMPL", "Docker", "GitHub Actions"],
     bullets: [
-      "Managing 35 developers across software subteams building autonomy for a 3m robotic sailboat.",
-      "Coordinating architecture, reviews, testing, and integration across navigation, controls, simulation, and infrastructure work.",
-      "Aligning software delivery with electrical, mechanical, and competition-readiness constraints."
+      "Lead a 30-member software team across 5 subteams, setting technical direction and coordinating code reviews and integration for Polaris, an autonomous research sailboat.",
+      "Design the ROS 2 autonomy architecture and software interfaces, including an RRT*-based OMPL route planner and navigation data flow.",
+      "Curtailed unnecessary path-generation runs from multiple times per second to roughly once every several minutes by improving navigation behaviour.",
+      "Built Python simulations with mocked wind, GPS, ocean drift, and vessel kinematics, and coordinated Raspberry Pi deployment with electrical and mechanical teams across five successful on-water tests.",
+      "Standardized Dockerized Linux builds, GitHub Actions checks, and AI-assisted code review workflows while keeping architectural decisions with the team."
     ]
   },
   {
     labels: ["Teaching"],
     title: "Undergraduate Teaching Assistant",
-    roleDetail: "CPSC 317: Computer Networking / CPSC 310: Software Engineering",
+    roleDetail: "CPSC 317: Computer Networking",
     organization: "UBC Department of Computer Science",
     organizationLink: "https://www.cs.ubc.ca/",
-    duration: "Sept 2024 - Apr 2026",
-    tags: ["Networking", "C", "TypeScript", "CI/CD"],
+    duration: "Jan 2026 - Apr 2026",
+    tags: ["C", "Java", "Networking", "Sockets"],
     bullets: [
-      "Supported CPSC 317 students on UDP/TCP, sockets, IP forwarding, DNS, HTTP clients, packet analysis, and C networking assignments.",
-      "Mentored CPSC 310 students on TypeScript, Node.js, REST APIs, testing, CI/CD, and project architecture.",
-      "Held office hours and code reviews focused on debugging, correctness, and maintainable engineering practice."
+      "Led tutorials and office hours covering IP forwarding, UDP/TCP transport, POSIX sockets, DNS, HTTP clients, and encryption.",
+      "Guided students through debugging C and Java client-server assignments and isolating packet-level protocol bugs."
+    ]
+  },
+  {
+    labels: ["Teaching"],
+    title: "Undergraduate Teaching Assistant",
+    roleDetail: "CPSC 310: Software Engineering",
+    organization: "UBC Department of Computer Science",
+    organizationLink: "https://www.cs.ubc.ca/",
+    duration: "Sept 2025 - Dec 2025",
+    tags: ["TypeScript", "Node.js", "Testing", "CI/CD"],
+    bullets: [
+      "Mentored 50+ students on TypeScript, Node.js, REST APIs, automated testing, and software architecture across a semester-long project.",
+      "Conducted code reviews and helped teams resolve CI pipeline failures, test flakiness, and design bottlenecks."
     ]
   }
 ];
@@ -64,10 +81,10 @@ const experiences = [
 function Experience() {
   return (
     <section className="experience content-section">
-      <h2><span className="highlight">Experience</span></h2>
+      <h2>Experience</h2>
       <div className="experience-list content-list">
         {experiences.map((experience) => (
-          <article key={`${experience.title}-${experience.duration}`} className="experience-item experience-card">
+          <article key={`${experience.title}-${experience.roleDetail}-${experience.duration}`} className="experience-item experience-card">
             <div className="experience-card-header">
               <div className="experience-content">
                 <div className="experience-header">
