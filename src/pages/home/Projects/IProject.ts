@@ -51,7 +51,7 @@ export const projects: Project[] = [
             note: "Custom 7-byte header (seqNo, payloadLen, flags) with 1024-byte payloads; currently adding simulated loss/reordering network tests."
         },
         focus: "Networking / Systems",
-        duration: "Jun 2025 - Present",
+        duration: "Jun 2025 - Jun 2026",
         impact: "Implemented a reliable file-transfer protocol over UDP in C++ with a three-way handshake, sliding-window flow control, and cumulative ACKs.",
         problem: "Raw UDP offers no connection state, ordering, or loss recovery. " +
             "This project builds TCP-like reliability at the application layer using POSIX sockets: establishing sessions explicitly, bounding in-flight packets, reordering out-of-order arrivals, and recovering from dropped packets or acknowledgements.",
