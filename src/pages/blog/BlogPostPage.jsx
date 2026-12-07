@@ -42,10 +42,12 @@ function BlogPostPage() {
             <div className="blog-shell">
                 <Navbar />
                 <main className="blog-page blog-page--post">
+                    <Link className="blog-back-link" to="/blog"><span aria-hidden="true">←</span> All writing</Link>
                     <section className="blog-empty-state blog-empty-state--detail" aria-live="polite">
-                        <p className="blog-empty-state__eyebrow">WIP</p>
-                        <h1>WIP</h1>
-                        <p>This blog post is still in progress.</p>
+                        <p className="blog-empty-state__eyebrow">404</p>
+                        <h1>Post not found</h1>
+                        <p>This article doesn’t exist or may have moved.</p>
+                        <Link className="primary-link" to="/blog">Browse all writing</Link>
                     </section>
                 </main>
             </div>

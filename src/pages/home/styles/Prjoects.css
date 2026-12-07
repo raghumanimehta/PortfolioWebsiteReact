@@ -6,22 +6,23 @@
 .ProjectsHolder .experience-item {
     background: var(--surface);
     padding: 1.5rem;
-    border-radius: 8px;
+    border-radius: 10px;
     box-shadow: var(--shadow);
     margin: 0;
     position: relative;
 }
 
 .ProjectsHolder .project {
-    display: flex;
-    flex-direction: column;
+    display: block;
     width: 100%;
     box-sizing: border-box;
-    min-height: 0;
+    min-width: 0;
 }
 
 .project-card-body {
     margin: 0;
+    width: 100%;
+    min-width: 0;
 }
 
 .project-impact {
@@ -122,13 +123,41 @@
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.project-diagram-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.project-diagram-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.project-diagram-scroll::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 999px;
 }
 
 .project-diagram-svg {
     display: block;
     width: 100%;
-    min-width: 640px;
+    min-width: 560px;
     height: auto;
+}
+
+.project-diagram-swipe-hint {
+    display: none;
+    margin: 0.45rem 0 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    opacity: 0.85;
+}
+
+.mobile-expand-btn {
+    display: none;
 }
 
 .project-diagram-note {
@@ -189,5 +218,48 @@
 
     .ProjectsHolder .experience-item {
         padding: 1.25rem;
+    }
+
+    .project-diagram-frame {
+        padding: 0.9rem;
+        margin: 1rem 0;
+    }
+
+    .mobile-expand-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 0.85rem;
+        padding: 0.5rem 0.9rem;
+        border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--accent) 10%, var(--subtle));
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .mobile-collapsible {
+        display: none;
+    }
+
+    .mobile-collapsible.is-expanded {
+        display: block;
+    }
+
+    .mobile-collapsible-item {
+        display: none;
+    }
+
+    .mobile-collapsible-item.is-expanded {
+        display: list-item;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-diagram-swipe-hint {
+        display: block;
     }
 }

@@ -23,7 +23,7 @@ export default function ResumesPage() {
                 <header className="resumes-header">
                     <h1>Resumes</h1>
                     <p>
-                        Each one-page resume is tailored to a different technical focus. Select a track to preview it inline, or open and download the PDF directly.
+                        Each one-page resume is tailored to a different technical focus. Start with <strong>Systems &amp; Infrastructure</strong> for systems/robotics roles or <strong>General Software Engineering</strong> for generalist roles, or open and download any PDF directly.
                     </p>
                 </header>
 
@@ -38,7 +38,12 @@ export default function ResumesPage() {
                                     onClick={() => setSelectedId(resume.id)}
                                 >
                                     <div className="resume-track-top">
-                                        <h2>{resume.title}</h2>
+                                        <div className="resume-track-heading">
+                                            <h2>{resume.title}</h2>
+                                            {resume.badge && (
+                                                <span className="resume-track-badge">{resume.badge}</span>
+                                            )}
+                                        </div>
                                         <span className="resume-track-focus">{resume.focus}</span>
                                     </div>
                                     <p className="resume-track-summary">{resume.summary}</p>
@@ -65,7 +70,7 @@ export default function ResumesPage() {
                                             href={resume.file}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="secondary-link resume-action-link"
+                                            className="secondary-link resume-action-link resume-open-link"
                                         >
                                             Open PDF
                                         </a>
@@ -107,12 +112,55 @@ export default function ResumesPage() {
                             </div>
                         </div>
                         <div className="resume-viewer-frame-wrap">
-                            <iframe
+                            <object
                                 key={activeResume.id}
-                                src={`${activeResume.file}#navpanes=0&view=FitH`}
-                                title={`${activeResume.title} Resume PDF`}
+                                data={`${activeResume.file}#navpanes=0&view=FitH`}
+                                type="application/pdf"
+                                aria-label={`${activeResume.title} Resume PDF`}
                                 className="resume-viewer-iframe"
-                            />
+                            >
+                                <div className="resume-viewer-fallback">
+                                    <h3>Inline PDF preview isn’t supported in this browser.</h3>
+                                    <p>{activeResume.summary}</p>
+                                    <div className="resume-track-highlights">
+                                        {activeResume.highlights.map((highlight) => (
+                                            <span key={highlight} className="course-tag">
+                                                {highlight}
+                                            </span>
+                                        ))}
+                                    </div>
+                                    <div className="resume-viewer-actions">
+                                        <a
+                                            href={activeResume.file}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="primary-link resume-action-link"
+                                        >
+                                            Open PDF in new tab
+                                        </a>
+                                        <a
+                                            href={activeResume.file}
+                                            download={activeResume.downloadName}
+                                            className="secondary-link resume-action-link"
+                                        >
+                                            Download PDF
+                                        </a>
+                                    </div>
+                                </div>
+                            </object>
+                        </div>
+                        <div className="resume-viewer-footer">
+                            <span>
+                                Preview blank or blocked by your browser?{" "}
+                                <a href={activeResume.file} target="_blank" rel="noopener noreferrer">
+                                    Open PDF in a new tab
+                                </a>{" "}
+                                or{" "}
+                                <a href={activeResume.file} download={activeResume.downloadName}>
+                                    download directly
+                                </a>
+                                .
+                            </span>
                         </div>
                     </section>
                 </div>

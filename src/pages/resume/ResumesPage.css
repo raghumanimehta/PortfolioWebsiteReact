@@ -6,7 +6,7 @@
 .resumes-page {
     max-width: 88rem;
     margin: 0 auto;
-    padding: calc(var(--navbar-offset) + 2.75rem) 1.5rem 0;
+    padding: 2rem 1.5rem 0;
 }
 
 .resumes-back-link {
@@ -81,6 +81,27 @@
     flex-direction: column;
     gap: 0.35rem;
     margin-bottom: 0.65rem;
+}
+
+.resume-track-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.resume-track-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    color: var(--accent);
+    padding: 0.16rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
 }
 
 .resume-track-top h2 {
@@ -200,6 +221,44 @@
     display: block;
 }
 
+.resume-viewer-fallback {
+    height: 100%;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.9rem;
+    color: var(--muted);
+}
+
+.resume-viewer-fallback h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.15rem;
+}
+
+.resume-viewer-fallback p {
+    margin: 0;
+    max-width: 52ch;
+    line-height: 1.65;
+}
+
+.resume-viewer-footer {
+    padding: 0.7rem 1.15rem;
+    border-top: 1px solid var(--border);
+    background: var(--subtle);
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.resume-viewer-footer a {
+    color: var(--accent);
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
 @media (max-width: 1024px) {
     .resumes-layout {
         grid-template-columns: 1fr;
@@ -216,7 +275,28 @@
 
 @media (max-width: 640px) {
     .resumes-page {
-        padding: calc(var(--navbar-offset) + 1.75rem) 1rem 0;
+        padding: 1.5rem 1rem 0;
+    }
+
+    .resume-track-card {
+        cursor: default;
+    }
+
+    .resume-track-card.active {
+        border-color: var(--border);
+        background: var(--surface);
+    }
+
+    .secondary-link.resume-open-link {
+        background: var(--button-background);
+        border-color: var(--button-background);
+        color: var(--button-text);
+    }
+
+    .secondary-link.resume-open-link:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+        color: var(--button-text);
     }
 
     .resume-viewer-panel {

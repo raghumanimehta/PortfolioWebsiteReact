@@ -8,6 +8,7 @@ export const resumes = [
     {
         id: "systems-infra",
         title: "Systems & Infrastructure",
+        badge: "Primary Focus",
         focus: "OS · Virtualization · Security · C/C++",
         summary: "Highlights Linux userspace paging at Systopia Lab, FreeRTOS kernel scheduling extensions, and multithreaded C++/Python robotics backend work.",
         highlights: ["Systopia Lab", "FreeRTOS Kernel", "Red Rabbit Robotics", "UBC Sailbot"],
@@ -44,6 +45,7 @@ export const resumes = [
     {
         id: "general-swe",
         title: "General Software Engineering",
+        badge: "Generalist Default",
         focus: "Full-Stack · Backend · Testing · Leadership",
         summary: "Broad software engineering overview combining Red Rabbit Robotics, Systopia Lab, UBC Sailbot leadership, UBC CS TAship, and the AWS OCR system.",
         highlights: ["Red Rabbit Robotics", "Systopia Lab", "UBC Sailbot & TA", "OCR System"],

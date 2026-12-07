@@ -21,26 +21,26 @@ export interface ProjectLink {
 
 export const projects: Project[] = [
     {
-        title: "OCR Serverless Backend",
+        title: "FreeRTOS Scheduler Extensions",
         diagram: {
-            id: "ocr",
-            caption: "Event-driven AWS OCR pipeline",
-            note: "Deployed with AWS CDK and tested locally via Docker Compose + LocalStack under a 50-concurrent-user load test."
+            id: "freertos",
+            caption: "Real-time scheduling & custom shared-stack memory savings",
+            note: "Tested on dual-core Raspberry Pi Pico H using OpenOCD, GDB, Raspberry Pi Debug Probe, and UART execution trace plots."
         },
-        focus: "Backend / Cloud",
-        duration: "Jan 2025 - Apr 2025",
-        impact: "Architected an asynchronous AWS OCR pipeline for an 8-person engineering project, automating manual form entry with human-in-the-loop verification.",
-        problem: "Bank employees manually transcribed scanned forms into a relational database. " +
-            "Form layouts varied widely across document types, so the pipeline needed to preserve every original PDF for audit reference, handle both structured and unfamiliar forms, and scale asynchronously under concurrent uploads.",
+        focus: "Embedded / Real-Time Systems",
+        duration: "Feb 2026 – Apr 2026",
+        impact: "Extended the FreeRTOS kernel with deadline-driven dual-core scheduling and shared task stacks, cutting peak stack RAM by ~90%.",
+        problem: "Standard FreeRTOS uses fixed-priority scheduling and reserves a separate stack in RAM for every task, even while it is idle. " +
+            "Adding deadline scheduling, deadlock-free resource sharing, and stack reuse required modifying core scheduling, context-switch, and memory paths inside a 20,000 to 30,000-line C kernel.",
         myWork: [
-            "Led a 3-person backend subteam within an 8-person team, building the FastAPI upload Lambda that converts/compresses incoming files to PDF, stores originals in AWS S3 under per-document IDs, and tracks lifecycle status in AWS RDS (PostgreSQL).",
-            "Wired S3 object events to trigger AWS Textract (FORMS + QUERIES) and fan completion notifications through SNS/SQS into a result-processing Lambda.",
-            "Implemented bounding-box spatial sorting and regex key matching for simpler, known forms, with an AWS Bedrock (Claude 3) JSON extraction fallback for complex or newly encountered documents in our deployment.",
-            "Persisted extracted fields, confidence scores, bounding boxes, and S3 references in PostgreSQL (documents + ocr_results) for Web UI review and user confirmation, validated under 50 simultaneous users."
+            "Added deadline-based scheduling to FreeRTOS in C: Earliest-Deadline-First (EDF), Stack Resource Policy (SRP) to prevent deadlocks and priority inversion, and Constant Bandwidth Server (CBS) for non-periodic work.",
+            "Extended EDF to dual-core execution on the Raspberry Pi Pico H, supporting both Global EDF (shared ready queue) and Partitioned EDF (tasks pinned per core).",
+            "Implemented runtime stack sharing so tasks at the same preemption level share a single stack instead of keeping private stacks while idle, resetting and rebinding stack frames cleanly at job boundaries.",
+            "Benchmarked 100 periodic tasks across 4 preemption levels on hardware, reducing peak stack RAM from 54.3 KB to 5.6 KB (~90% savings) and verifying execution timelines with OpenOCD, GDB, and UART traces."
         ],
-        technologies: ["Python", "FastAPI", "AWS Lambda", "AWS S3", "AWS Textract", "AWS Bedrock", "AWS SQS/SNS", "AWS RDS", "PostgreSQL", "AWS CDK"],
+        technologies: ["C", "FreeRTOS", "Real-Time Systems", "Raspberry Pi Pico H", "RP2040 SMP", "OpenOCD / GDB"],
         links: [
-            { label: "GitHub", url: "https://github.com/CPSC319-2025/Team-3-CCS" }
+            { label: "GitHub", url: "https://github.com/alberto-escobar/CPSC538G" }
         ]
     },
     {
@@ -48,10 +48,10 @@ export const projects: Project[] = [
         diagram: {
             id: "reliable-udp",
             caption: "Application-layer reliable transport over POSIX UDP",
-            note: "Custom 7-byte header (seqNo, payloadLen, flags) with 1024-byte payloads; currently adding simulated loss/reordering network tests."
+            note: "Custom 7-byte header (seqNo, payloadLen, flags) with 1024-byte payloads, supporting recovery under packet loss, duplicates, and out-of-order delivery."
         },
         focus: "Networking / Systems",
-        duration: "Jun 2025 - Jun 2026",
+        duration: "Jun 2025 – Jun 2026",
         impact: "Implemented a reliable file-transfer protocol over UDP in C++ with a three-way handshake, sliding-window flow control, and cumulative ACKs.",
         problem: "Raw UDP offers no connection state, ordering, or loss recovery. " +
             "This project builds TCP-like reliability at the application layer using POSIX sockets: establishing sessions explicitly, bounding in-flight packets, reordering out-of-order arrivals, and recovering from dropped packets or acknowledgements.",
@@ -66,28 +66,6 @@ export const projects: Project[] = [
         ]
     },
     {
-        title: "FreeRTOS Scheduler Extensions",
-        diagram: {
-            id: "freertos",
-            caption: "Real-time scheduling & custom shared-stack memory savings",
-            note: "Tested on dual-core Raspberry Pi Pico H using OpenOCD, GDB, Raspberry Pi Debug Probe, and UART execution trace plots."
-        },
-        focus: "Embedded / Real-Time Systems",
-        duration: "Feb 2026 - Apr 2026",
-        impact: "Extended the FreeRTOS kernel with deadline-driven dual-core scheduling and a custom shared-stack mechanism that cut peak task-stack RAM by ~90%.",
-        problem: "By default, FreeRTOS uses fixed-priority scheduling and gives every task its own permanent stack in RAM, even while paused. " +
-            "Supporting deadline scheduling, deadlock-free resource sharing, and runtime stack sharing meant modifying core context-switch, memory, and admission paths inside a 20,000-to-30,000-line kernel.",
-        myWork: [
-            "Extended FreeRTOS in C with Earliest-Deadline-First (EDF) scheduling, Stack Resource Policy (SRP) resource ceilings, Constant Bandwidth Server (CBS) for aperiodic work, and dual-core Global and Partitioned EDF.",
-            "Designed runtime stack sharing inside FreeRTOS's task-based kernel, where textbook stateless-job sharing breaks: tasks sharing a priority level drop private stacks, rebind a shared stack slot with a fresh hardware frame on context switch, and hand off stacks cleanly at job boundaries.",
-            "Benchmarked 100 periodic tasks across 4 preemption levels on Raspberry Pi Pico H, reducing peak allocated task-stack RAM from 54.3 KB to 5.6 KB (~90% savings) while verifying timelines with OpenOCD, GDB, and UART traces."
-        ],
-        technologies: ["C", "FreeRTOS", "Real-Time Systems", "Raspberry Pi Pico H", "RP2040 SMP", "OpenOCD / GDB"],
-        links: [
-            { label: "GitHub", url: "https://github.com/alberto-escobar/CPSC538G" }
-        ]
-    },
-    {
         title: "KeyValueStore",
         diagram: {
             id: "kvstore",
@@ -95,7 +73,7 @@ export const projects: Project[] = [
             note: "Core HashMap CRUD, sync_data() durability ordering, and binary WAL frame encoder are unit-tested; binary deserialization and crash-replay tail truncation are in active development."
         },
         focus: "Systems / Storage",
-        duration: "Nov 2026 - Present",
+        duration: "Nov 2026 – Present",
         impact: "Building a crash-resilient key-value store in Rust backed by a custom binary write-ahead log (WAL) with CRC-32 integrity checks.",
         problem: "An in-memory key-value store loses state on crashes and risks silent corruption on torn writes. " +
             "This project implements durable storage internals from scratch in Rust: specifying a compact binary log format, flushing mutations to disk before mutating memory, and designing deterministic startup recovery.",
@@ -107,6 +85,30 @@ export const projects: Project[] = [
         technologies: ["Rust", "Write-Ahead Log", "Binary Serialization", "CRC-32", "Systems Programming"],
         links: [
             { label: "GitHub", url: "https://github.com/raghumanimehta/Rusty-key-val-store" }
+        ]
+    },
+    {
+        title: "OCR Serverless Backend",
+        diagram: {
+            id: "ocr",
+            caption: "Event-driven AWS OCR pipeline",
+            note: "Deployed with AWS CDK and tested locally via Docker Compose + LocalStack under a 50-concurrent-user load test."
+        },
+        focus: "Backend / Cloud",
+        duration: "Jan 2025 – Apr 2025",
+        impact: "Architected an asynchronous AWS OCR pipeline for an 8-person engineering project, automating manual form entry with human-in-the-loop verification.",
+        problem: "Bank employees manually transcribed scanned forms into a relational database. " +
+            "Form layouts varied widely across document types, so the pipeline needed to preserve every original PDF for audit reference, handle both structured and unfamiliar forms, and scale asynchronously under concurrent uploads.",
+        myWork: [
+            "Led a 3-person backend subteam within an 8-person team, building a FastAPI upload service on AWS Lambda that converts and compresses incoming files to PDF, stores originals in AWS S3 under per-document IDs, and tracks processing status in AWS RDS (PostgreSQL).",
+            "Orchestrated event-driven S3 triggers to invoke AWS Textract (FORMS + QUERIES) asynchronously and route completion notifications through SNS and SQS to a result-processing AWS Lambda function.",
+            "Engineered bounding-box spatial sorting and regex key matching for simpler, known forms, paired with an AWS Bedrock (Claude 3) JSON extraction fallback for complex or newly encountered layouts.",
+            "Stored extracted fields, confidence scores, bounding boxes, and S3 document references in PostgreSQL for Web UI review and user confirmation, validated under 50 simultaneous users.",
+            "Presented the software and architecture to engineering sponsors from Coast Capital Savings."
+        ],
+        technologies: ["Python", "FastAPI", "AWS Lambda", "AWS S3", "AWS Textract", "AWS Bedrock", "AWS SQS/SNS", "AWS RDS", "PostgreSQL", "AWS CDK"],
+        links: [
+            { label: "GitHub", url: "https://github.com/CPSC319-2025/Team-3-CCS" }
         ]
     }
     /*

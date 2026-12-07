@@ -5,23 +5,31 @@ import { TechTag } from "./TechTag";
 const skillGroups = [
     {
         title: "Languages",
-        items: ["C", "C++", "Python", "Rust", "TypeScript", "JavaScript", "Java", "SQL"]
-    },
-    {
-        title: "Robotics & Vision",
-        items: ["ROS 2", "PyTorch", "OpenCV", "YOLO11", "ResNet", "MobileNetV3", "OMPL", "RRT*", "Motion Planning", "Camera Calibration", "3D Transforms", "Autodesk Fusion"]
+        items: ["C", "C++", "Python", "Rust", "Go", "TypeScript", "JavaScript", "Java", "SQL"]
     },
     {
         title: "Systems & Embedded",
-        items: ["Linux/Unix", "POSIX", "FreeRTOS", "Pico SDK", "ARM", "Raspberry Pi", "TCP/IP", "UDP", "Sockets", "userfaultfd", "Virtual Memory", "Real-Time Scheduling", "Multithreading"]
+        items: ["Linux", "POSIX", "FreeRTOS", "Pico SDK", "ARM", "Raspberry Pi", "userfaultfd", "AMD SEV-SNP"]
+    },
+    {
+        title: "Networking",
+        items: ["TCP/IP", "UDP", "POSIX Sockets", "gRPC"]
+    },
+    {
+        title: "Robotics & Vision",
+        items: ["ROS 2", "PyTorch", "OpenCV", "YOLO11", "MobileNetV3", "ResNet", "OMPL", "Camera Calibration", "3D Transforms", "Simulation"]
     },
     {
         title: "Backend & Cloud",
-        items: ["gRPC", "FastAPI", "Node.js", "Express", "Spring Boot", "REST API", "PostgreSQL", "AWS Lambda", "AWS S3", "AWS Textract", "AWS Bedrock", "AWS SQS/SNS", "AWS RDS", "AWS CDK", "AWS Amplify"]
+        items: ["FastAPI", "Node.js", "Express", "Spring Boot", "PostgreSQL", "AWS (Lambda, S3, Textract, Bedrock, SQS/SNS, RDS, CDK)"]
     },
     {
         title: "Tools & Debugging",
-        items: ["Git", "Docker", "CMake", "GitHub Actions", "CI/CD", "GDB", "Valgrind", "OpenOCD", "Pico Debug Probe", "Pytest", "JUnit", "Mocha/Chai", "Antigravity", "Codex", "Claude Code", "Gemini CLI", "OpenCode", "GitHub Copilot"]
+        items: ["Git", "Docker", "CMake", "GitHub Actions", "GDB", "Valgrind", "OpenOCD", "Raspberry Pi Debug Probe", "Pytest", "JUnit", "Mocha/Chai"]
+    },
+    {
+        title: "AI Tools",
+        items: ["Claude Code", "Codex", "GitHub Copilot", "OpenCode", "Antigravity"]
     }
 ];
 

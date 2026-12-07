@@ -20,7 +20,11 @@ const contactItems = [
   },
   {
     label: "Location",
-    value: "Vancouver, BC"
+    value: "Vancouver, BC (Open to relocate)"
+  },
+  {
+    label: "Co-op Availability",
+    value: "Winter / Summer 2027 · Up to 12 months"
   },
   {
     label: "Most Recent Co-op",

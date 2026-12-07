@@ -19,7 +19,7 @@ function Navbar() {
     const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
     const [menuOpen, setMenuOpen] = useState(false);
     const activeLockRef = useRef({ section: null, until: 0 });
-    const activeSectionRef = useRef("home");
+    const navRef = useRef(null);
     const isHomePage = location.pathname === "/";
 
     const scrollToSection = useCallback((sectionId) => {
@@ -45,7 +45,11 @@ function Navbar() {
         return true;
     }, []);
 
-    const goToSection = (sectionId) => {
+    const goToSection = (sectionId, event) => {
+        if (event?.currentTarget) {
+            event.currentTarget.blur();
+        }
+
         if (!isHomePage) {
             sessionStorage.setItem(HOME_SCROLL_TARGET_KEY, sectionId);
             setMenuOpen(false);
@@ -54,17 +58,15 @@ function Navbar() {
         }
 
         setMenuOpen(false);
-        window.requestAnimationFrame(() => scrollToSection(sectionId));
+        window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => scrollToSection(sectionId));
+        });
     };
 
     useEffect(() => {
         document.documentElement.dataset.theme = theme;
         localStorage.setItem("theme", theme);
     }, [theme]);
-
-    useEffect(() => {
-        activeSectionRef.current = activeSection;
-    }, [activeSection]);
 
     useEffect(() => {
         if (!isHomePage) {
@@ -75,15 +77,45 @@ function Navbar() {
     useEffect(() => {
         if (!isHomePage) return;
 
-        const storedTarget = sessionStorage.getItem(HOME_SCROLL_TARGET_KEY)
-            || new URLSearchParams(location.search).get("section");
+        const queryTarget = new URLSearchParams(location.search).get("section");
+        const storedTarget = sessionStorage.getItem(HOME_SCROLL_TARGET_KEY) || queryTarget;
         if (!storedTarget) return;
 
         sessionStorage.removeItem(HOME_SCROLL_TARGET_KEY);
+        if (queryTarget) {
+            navigate("/", { replace: true });
+        }
         window.requestAnimationFrame(() => scrollToSection(storedTarget));
-    }, [isHomePage, location.search, scrollToSection]);
+    }, [isHomePage, location.search, navigate, scrollToSection]);
 
     useEffect(() => {
+        if (!menuOpen) return;
+
+        const handleOutsideClick = (event) => {
+            if (navRef.current && !navRef.current.contains(event.target)) {
+                setMenuOpen(false);
+            }
+        };
+
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") {
+                setMenuOpen(false);
+            }
+        };
+
+        document.addEventListener("mousedown", handleOutsideClick);
+        document.addEventListener("keydown", handleKeyDown);
+        return () => {
+            document.removeEventListener("mousedown", handleOutsideClick);
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [menuOpen]);
+
+    useEffect(() => {
+        const clearActiveLock = () => {
+            activeLockRef.current = { section: null, until: 0 };
+        };
+
         const handleScroll = () => {
             setScrolled(window.scrollY > 50);
 
@@ -94,17 +126,27 @@ function Navbar() {
                 return;
             }
 
+            if (window.scrollY <= 40) {
+                setActiveSection("home");
+                return;
+            }
+
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+                setActiveSection("contact");
+                return;
+            }
+
             const sections = ["home", "experience", "achievements", "projects", "contact"];
             const navbar = document.querySelector(".navbar");
             const navbarHeight = navbar ? navbar.getBoundingClientRect().height : 0;
             const activationLine = navbarHeight + Math.min(window.innerHeight * 0.28, 180);
-            let nextActive = activeSectionRef.current;
+            let nextActive = "home";
 
             for (let section of sections) {
                 const element = document.getElementById(section);
                 if (element) {
                     const rect = element.getBoundingClientRect();
-                    if (rect.top <= activationLine && rect.bottom > navbarHeight + 24) {
+                    if (rect.top <= activationLine) {
                         nextActive = section;
                     }
                 }
@@ -112,17 +154,25 @@ function Navbar() {
 
             setActiveSection(nextActive);
         };
-        window.addEventListener("scroll", handleScroll);
+
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        window.addEventListener("wheel", clearActiveLock, { passive: true });
+        window.addEventListener("touchmove", clearActiveLock, { passive: true });
         handleScroll();
-        return () => window.removeEventListener("scroll", handleScroll);
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            window.removeEventListener("wheel", clearActiveLock);
+            window.removeEventListener("touchmove", clearActiveLock);
+        };
     }, [isHomePage]);
 
     return (
-        <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
+        <nav ref={navRef} className={`navbar ${scrolled ? "scrolled" : ""} ${menuOpen ? "menu-open" : ""}`}>
             <div className="navbar-container">
                 <div className="navbar-top-row">
                     <button
-                        onClick={() => goToSection("home")}
+                        type="button"
+                        onClick={(event) => goToSection("home", event)}
                         className="navbar-logo"
                     >
                         <span className="navbar-logo-name">Raghumani Mehta</span>
@@ -151,7 +201,8 @@ function Navbar() {
                     {navItems.map((item) => (
                         <li className="nav-item" key={item.section}>
                             <button
-                                onClick={() => goToSection(item.section)}
+                                type="button"
+                                onClick={(event) => goToSection(item.section, event)}
                                 className={`nav-link ${isHomePage && activeSection === item.section ? "active" : ""}`}
                             >
                                 {item.label}
@@ -176,7 +227,7 @@ function Navbar() {
                             Blog
                         </NavLink>
                     </li>
-                    <li className="nav-item">
+                    <li className="nav-item desktop-theme-item">
                         <button
                             type="button"
                             onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
@@ -188,7 +239,8 @@ function Navbar() {
                     </li>
                     <li className="nav-item">
                         <button
-                            onClick={() => goToSection("contact")}
+                            type="button"
+                            onClick={(event) => goToSection("contact", event)}
                             className={`nav-link ${isHomePage && activeSection === "contact" ? "active" : ""}`}
                         >
                             Contact

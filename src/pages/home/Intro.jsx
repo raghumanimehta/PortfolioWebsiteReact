@@ -46,13 +46,32 @@ function Intro() {
       <div className="intro" ref={introRef}>
         <p className="intro-eyebrow">Systems / Robotics / Networking</p>
         <h1 className="hero-name">Raghumani Mehta</h1>
-        <h2 className="hero-positioning">Building reliable robotics, kernel, and networked systems.</h2>
-        <p className="intro-summary">
-          Computer Science student at UBC with a minor in Physics. Software Lead at <a href="https://ubcsailbot.org/" target="_blank" rel="noopener noreferrer">UBC Sailbot</a>, most recently a Robotics Software Engineer Co-op at <a href="https://www.redrabbitrobotics.ai/" target="_blank" rel="noopener noreferrer">Red Rabbit Robotics</a> and Undergraduate Research Assistant at <a href="https://systopia.cs.ubc.ca/" target="_blank" rel="noopener noreferrer">UBC Systopia Lab</a>.
-        </p>
+        <dl className="hero-facts" aria-label="Education and co-op availability">
+          <div className="hero-fact">
+            <dt>Education</dt>
+            <dd>
+              <strong>UBC · B.Sc. CS, Minor in Physics</strong>
+              <span>Expected Nov 2028 · 86.6% avg</span>
+            </dd>
+          </div>
+          <div className="hero-fact">
+            <dt>Availability</dt>
+            <dd>
+              <strong>Winter / Summer 2027 <span className="no-break">Co-op</span></strong>
+              <span>Up to 12 months</span>
+            </dd>
+          </div>
+          <div className="hero-fact">
+            <dt>Location</dt>
+            <dd>
+              <strong>Vancouver, BC</strong>
+              <span>Open to relocate</span>
+            </dd>
+          </div>
+        </dl>
         <div className="hero-actions" aria-label="Primary links">
           <Link to="/resume" className="primary-link">View Resume</Link>
-          <a href="#/?section=projects" className="secondary-link" onClick={(event) => {
+          <a href="/?section=projects" className="secondary-link" onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             document.getElementById('projects')?.scrollIntoView({

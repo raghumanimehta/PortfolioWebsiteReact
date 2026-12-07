@@ -24,9 +24,9 @@ const achievements = [
   },
   {
     title: "Dean’s List",
-    organization: "University of British Columbia",
+    organization: "UBC Faculty of Science",
     date: "2024–2025 · 2025–2026",
-    description: "Recognized on UBC’s Dean’s List for academic achievement in both 2024–2025 and 2025–2026.",
+    description: "Awarded by UBC’s Faculty of Science for maintaining an 85%+ sessional average across at least 27 percentage-graded credits in a Winter Session. Earned in both 2024–2025 and 2025–2026 (86.6% cumulative average).",
     links: []
   }
 ];

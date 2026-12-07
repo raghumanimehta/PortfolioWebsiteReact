@@ -1,11 +1,10 @@
 .navbar {
-    position: fixed;
+    position: sticky;
     top: 0;
     left: 0;
     right: 0;
     z-index: 1000;
     padding: 1rem 1rem 0;
-    backdrop-filter: blur(18px);
     transition: padding 0.15s ease;
 }
 
@@ -20,12 +19,17 @@
     border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
     border-radius: 20px;
     background: var(--navbar-background);
+    backdrop-filter: blur(18px);
     box-shadow: var(--shadow);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    transition: box-shadow 0.15s ease, padding 0.15s ease;
+    transition: box-shadow 0.15s ease, padding 0.15s ease, background-color 0.15s ease;
+}
+
+.navbar.menu-open .navbar-container {
+    background: var(--surface);
 }
 
 .navbar.scrolled .navbar-container {
@@ -99,16 +103,18 @@
     color: var(--muted);
 }
 
-.nav-link:hover,
-.nav-link.active,
-.theme-toggle:hover {
+.nav-link.active {
     color: var(--ink);
-    border-color: var(--border);
-    background: var(--subtle);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    background: color-mix(in srgb, var(--accent) 12%, var(--subtle));
 }
 
-.resume-link {
-    color: var(--ink);
+@media (hover: hover) {
+    .nav-link:not(.active):hover,
+    .theme-toggle:hover {
+        color: var(--ink);
+        background: var(--subtle);
+    }
 }
 
 .menu-toggle {
@@ -159,10 +165,12 @@
 
     .nav-link,
     .theme-toggle {
-        min-height: 2.35rem;
-        padding: 0.55rem 0.8rem;
+        font-size: 0.94rem;
+        min-height: 2.3rem;
+        padding: 0.5rem 0.7rem;
     }
 
+    .desktop-theme-item,
     .desktop-theme-toggle {
         display: none;
     }
